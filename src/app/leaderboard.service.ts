@@ -1,5 +1,5 @@
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
-import { GAME_PLACE_IDS } from './game-places';
+import { GAME_PLACES, GAME_PLACE_IDS } from './game-places';
 
 const API_URL = 'https://location-leaders.corncob567dh.workers.dev';
 const POLL_MS = 30_000;
@@ -49,10 +49,13 @@ export class LeaderboardService {
    * minus the places we choose not to show.
    */
   readonly locations = computed(() =>
-    (this.data()?.locations ?? []).filter((l) => {
-      const id = String(l.placeId);
-      return GAME_PLACE_IDS.has(id) && !HIDDEN_PLACE_IDS.has(id);
-    }),
+    (this.data()?.locations ?? [])
+      .filter((l) => {
+        const id = String(l.placeId);
+        return GAME_PLACE_IDS.has(id) && !HIDDEN_PLACE_IDS.has(id);
+      })
+      // Use Roblox's own name for each place; the API sometimes sends "Place <id>" instead.
+      .map((l) => ({ ...l, placeName: GAME_PLACES.get(String(l.placeId)) ?? l.placeName })),
   );
 
   /** Every leader, keyed by userId, with the names of the places they hold. */

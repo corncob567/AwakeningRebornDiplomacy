@@ -25,7 +25,7 @@
   } @else {
     @for (nation of sections(); track nation.name) {
       <div class="nation" [style.--accent]="nation.color">
-        <h3>{{ nation.name }} <small>{{ nation.locations.length }}</small></h3>
+        <h3>{{ nation.name }}</h3>
         <div class="grid">
           <!-- Tracking by place AND leader gives a changed card a fresh element, so its flash animation always plays. -->
           @for (l of nation.locations; track l.placeId + ':' + l.userId) {
@@ -33,8 +33,15 @@
               @if (placeThumb(l.placeId); as thumb) {
                 <div class="thumb" aria-hidden="true" [style.background-image]="bgImage(thumb)"></div>
               }
-              <div class="title-row">
-                <a class="place" [href]="gameUrl(l.placeId)" target="_blank" rel="noopener">{{ l.placeName }}</a>
+              <a class="place" [href]="gameUrl(l.placeId)" target="_blank" rel="noopener">{{ l.placeName }}</a>
+              <div class="bottom-row">
+                <a class="leader" [href]="profileUrl(l.userId)" target="_blank" rel="noopener">
+                  <span class="avatar" [style.background-image]="bgImage(l.headshot)"></span>
+                  <span class="who">
+                    <span class="name-line"><span class="label">Ruled by&nbsp;</span><span class="name">{{ l.displayName }}</span></span>
+                    <span class="user">&#64;{{ l.username }}</span>
+                  </span>
+                </a>
                 @if (l.treasury != null) {
                   <span class="treasury" [title]="'Treasury contributions: ' + formatAmount(l.treasury)">
                     <span class="coin" aria-hidden="true"></span>
@@ -42,13 +49,6 @@
                   </span>
                 }
               </div>
-              <a class="leader" [href]="profileUrl(l.userId)" target="_blank" rel="noopener">
-                <span class="avatar" [style.background-image]="bgImage(l.headshot)"></span>
-                <span class="who">
-                  <span class="name-line"><span class="label">Ruled by&nbsp;</span><span class="name">{{ l.displayName }}</span></span>
-                  <span class="user">&#64;{{ l.username }}</span>
-                </span>
-              </a>
             </div>
           }
         </div>
