@@ -63,6 +63,11 @@
                 "glob": "**/*",
                 "input": "src/images/place-thumbs",
                 "output": "place-thumbs"
+              },
+              {
+                "glob": "AR_Icon.png",
+                "input": "src/images",
+                "output": "/"
               }
             ]
           },
