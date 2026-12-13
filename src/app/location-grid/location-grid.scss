@@ -115,6 +115,42 @@
   // Keep the card's content above the picture.
   > :not(.thumb) { position: relative; }
 
+  // Location name on the left, treasury amount on the right.
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+
+    .place {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  // Treasury contributions: the game's coin and the amount, in a small pill.
+  .treasury {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 3px 10px 3px 5px;
+    border-radius: 999px;
+    background: rgba(14, 13, 11, .7);
+    border: 1px solid rgba(200, 202, 208, .45); // silver, to match the coin
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+
+    .coin {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      background: url("../../images/coin.png") center / contain no-repeat;
+    }
+  }
+
   // Headline: the location's name.
   .place {
     @include ellipsis;

@@ -18,6 +18,8 @@ export interface LocationLeader {
   username: string;
   displayName: string;
   headshot?: string;
+  /** Total treasury contributions for this location, from the TreasuryContributions data store. */
+  treasury?: number;
 }
 
 export interface Ruler extends LocationLeader {

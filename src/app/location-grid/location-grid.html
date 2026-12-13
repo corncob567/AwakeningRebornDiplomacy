@@ -33,7 +33,15 @@
               @if (placeThumb(l.placeId); as thumb) {
                 <div class="thumb" aria-hidden="true" [style.background-image]="bgImage(thumb)"></div>
               }
-              <a class="place" [href]="gameUrl(l.placeId)" target="_blank" rel="noopener">{{ l.placeName }}</a>
+              <div class="title-row">
+                <a class="place" [href]="gameUrl(l.placeId)" target="_blank" rel="noopener">{{ l.placeName }}</a>
+                @if (l.treasury != null) {
+                  <span class="treasury" [title]="'Treasury contributions: ' + formatAmount(l.treasury)">
+                    <span class="coin" aria-hidden="true"></span>
+                    {{ formatAmount(l.treasury) }}
+                  </span>
+                }
+              </div>
               <a class="leader" [href]="profileUrl(l.userId)" target="_blank" rel="noopener">
                 <span class="avatar" [style.background-image]="bgImage(l.headshot)"></span>
                 <span class="who">

@@ -58,6 +58,13 @@ export class LocationGrid {
     return sections.filter((s) => s.locations.length);
   });
 
+  private readonly amountFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 });
+
+  /** A treasury amount rounded down to a whole number, with thousands separators, e.g. 25.75 → 25. */
+  protected formatAmount(amount: number): string {
+    return this.amountFormat.format(Math.floor(amount));
+  }
+
   protected readonly profileUrl = profileUrl;
   protected readonly gameUrl = gameUrl;
   protected readonly bgImage = bgImage;
