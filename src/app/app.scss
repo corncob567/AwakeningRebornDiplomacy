@@ -1,0 +1,17 @@
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 16px 64px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 24px;
+
+  a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+}

@@ -1,0 +1,168 @@
+@use 'theme' as *;
+
+header {
+  text-align: center;
+  margin-bottom: 36px;
+
+  // The logo with the "Play on Roblox" button centered beneath it.
+  // Wide screens: pinned to the page's top-left corner (it scrolls away with the page).
+  // Narrow screens: back above the title, centered, so it can't cover it.
+  .corner {
+    position: absolute;
+    top: 16px;
+    left: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    @media (max-width: 900px) {
+      position: static;
+      margin-bottom: 20px;
+    }
+  }
+
+  // Logo text layered in front of the gold emblem. The emblem sits at the left,
+  // with "Awakening" starting over it and running past it to the right.
+  // Everything is sized in em, so it all scales together from this one font size.
+  .brand {
+    display: grid;
+    width: fit-content;
+    border-radius: 8px;
+    font-size: 40px;
+    text-decoration: none;
+
+    @media (max-width: 900px) {
+      font-size: clamp(32px, 9vw, 48px);
+    }
+
+    > * { grid-area: 1 / 1; }
+
+    .emblem {
+      position: relative;
+      justify-self: start;
+      height: 2.5em;
+      aspect-ratio: 252 / 291;
+      background: url("../../images/emblem.png") center / contain no-repeat;
+
+      // The sheen: a light band clipped to the emblem's shape that sweeps across every few seconds.
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        -webkit-mask: url("../../images/emblem.png") center / contain no-repeat;
+        mask: url("../../images/emblem.png") center / contain no-repeat;
+        background: linear-gradient(115deg, transparent 40%, rgba(255, 248, 225, .9) 50%, transparent 60%);
+        background-size: 300% 100%;
+        background-position: 100% 0;
+        animation: sheen 7s ease-in-out 1.5s infinite;
+      }
+    }
+
+    // The "Awakening Reborn" wordmark image.
+    .logo {
+      position: relative;
+      align-self: center;
+      width: 5.2em;
+      height: auto;
+      margin-left: .15em;
+      transform: translateY(.1em);
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .7));
+      transition: transform .3s;
+    }
+
+    &:hover .logo { transform: translateY(.1em) scale(1.03); }
+  }
+
+  h1 {
+    font-family: $font-display;
+    font-weight: 400;
+    font-size: clamp(34px, 6vw, 56px);
+    line-height: 1.05;
+    margin: 0;
+  }
+
+  .tagline {
+    margin: 14px auto 20px;
+    max-width: 520px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .play {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #1a1408;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    box-shadow: 0 6px 24px rgba(217, 167, 74, .25);
+    transition: transform .2s, box-shadow .2s, background .2s;
+
+    svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    &:hover {
+      background: #e6b85e;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(217, 167, 74, .35);
+    }
+  }
+
+  .play,
+  .brand {
+    &:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+  }
+
+  .rule {
+    width: 160px;
+    height: 1px;
+    margin: 18px auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--live);
+      box-shadow: 0 0 0 0 rgba(111, 207, 138, .6);
+      animation: pulse 2s infinite;
+
+      &.err {
+        background: #d96a4a;
+        animation: none;
+      }
+    }
+  }
+}
+
+// Sweep left to right in the first ~1.2s, then rest off-screen until the next loop.
+@keyframes sheen {
+  0%       { background-position: 100% 0; }
+  18%, 100% { background-position: 0% 0; }
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(111, 207, 138, .55); }
+  70%  { box-shadow: 0 0 0 8px rgba(111, 207, 138, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(111, 207, 138, 0); }
+}

@@ -1,0 +1,19 @@
+<header>
+  <div class="corner">
+    <a class="brand" [href]="gameUrl" target="_blank" rel="noopener">
+      <span class="emblem" aria-hidden="true"></span>
+      <img class="logo" src="logo.png" alt="Awakening Reborn" width="854" height="285" />
+    </a>
+    <a class="play" [href]="gameUrl" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+      Play on Roblox
+    </a>
+  </div>
+  <h1>Location Leaders</h1>
+  <p class="tagline">Who rules every location in Awakening Reborn, updated live.</p>
+  <div class="rule"></div>
+  <div class="status">
+    <span class="dot" [class.err]="!online()"></span>
+    <span>{{ status() }}</span>
+  </div>
+</header>

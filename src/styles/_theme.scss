@@ -1,0 +1,12 @@
+// Shared Sass helpers. Components pull these in with `@use 'theme' as *;`.
+// Colours live in CSS custom properties (see styles.scss) so they work everywhere.
+
+$font-display: "AR Font", "Balthazar", serif;
+$font-serif: "Marcellus", serif;
+$font-body: "Figtree", system-ui, sans-serif;
+
+@mixin ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -1,0 +1,85 @@
+// Global styles: font, theme colours and page basics.
+// Styles for one component live next to that component.
+
+@use 'theme' as *;
+
+// ---------------------------------------------------------------------------
+// Fonts
+// ---------------------------------------------------------------------------
+
+@font-face {
+  font-family: "AR Font";
+  src: url("./fonts/AR_Font.ttf") format("truetype");
+  font-display: swap;
+}
+
+// ---------------------------------------------------------------------------
+// Theme
+// ---------------------------------------------------------------------------
+
+:root {
+  --bg: #0e0d0b;
+  --bg-2: #16140f;
+  --card: #1c1a14;
+  --card-hover: #242118;
+  --line: #2f2b21;
+  --text: #efe6d2;
+  --muted: #9c927c;
+  --gold: #d9a74a;
+  --gold-soft: rgba(217, 167, 74, 0.14);
+  --live: #6fcf8a;
+  --radius: 14px;
+}
+
+// ---------------------------------------------------------------------------
+// Base
+// ---------------------------------------------------------------------------
+
+* { box-sizing: border-box; }
+
+html,
+body { margin: 0; }
+
+body {
+  background:
+    radial-gradient(1200px 600px at 50% -200px, #2a2215 0%, transparent 70%),
+    var(--bg);
+  color: var(--text);
+  font-family: $font-body;
+  min-height: 100vh;
+}
+
+section { margin-bottom: 40px; }
+
+// ---------------------------------------------------------------------------
+// Section titles
+// ---------------------------------------------------------------------------
+
+h2 {
+  font-family: $font-display;
+  font-weight: 400;
+  font-size: 22px;
+  margin: 0 0 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+
+  small {
+    font-family: "Figtree", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Accessibility
+// ---------------------------------------------------------------------------
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

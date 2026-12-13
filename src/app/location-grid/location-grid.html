@@ -1,0 +1,54 @@
+<section>
+  <h2>All locations</h2>
+
+  <div class="controls">
+    <input
+      #searchBox
+      class="search"
+      type="search"
+      placeholder="Search a location or player…"
+      autocomplete="off"
+      (input)="search(searchBox.value)"
+    />
+  </div>
+
+  @if (!loaded()) {
+    <div class="grid">
+      @for (widths of skeletons; track $index) {
+        <div class="loc skeleton">
+          <div class="bar place-bar" [style.width.%]="widths[0]"></div>
+          <div class="leader">
+            <div class="avatar"></div>
+            <div class="bar" [style.width.%]="widths[1]"></div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    @for (nation of sections(); track nation.name) {
+      <div class="nation" [style.--accent]="nation.color">
+        <h3>{{ nation.name }} <small>{{ nation.locations.length }}</small></h3>
+        <div class="grid">
+          <!-- Tracking by place AND leader gives a changed card a fresh element, so its flash animation always plays. -->
+          @for (l of nation.locations; track l.placeId + ':' + l.userId) {
+            <div class="loc" [class.flash]="changed(l)">
+              @if (placeThumb(l.placeId); as thumb) {
+                <div class="thumb" aria-hidden="true" [style.background-image]="bgImage(thumb)"></div>
+              }
+              <a class="place" [href]="gameUrl(l.placeId)" target="_blank" rel="noopener">{{ l.placeName }}</a>
+              <a class="leader" [href]="profileUrl(l.userId)" target="_blank" rel="noopener">
+                <span class="avatar" [style.background-image]="bgImage(l.headshot)"></span>
+                <span class="who">
+                  <span class="name-line"><span class="label">Ruled by&nbsp;</span><span class="name">{{ l.displayName }}</span></span>
+                  <span class="user">&#64;{{ l.username }}</span>
+                </span>
+              </a>
+            </div>
+          }
+        </div>
+      </div>
+    } @empty {
+      <div class="empty">No locations match “{{ query().trim().toLowerCase() }}”.</div>
+    }
+  }
+</section>
