@@ -5,6 +5,8 @@ export interface Nation {
   name: string;
   /** Accent colour for the section heading. */
   color: string;
+  /** Element medallion shown beside the heading (served from element-icons/). */
+  icon?: string;
   placeIds: ReadonlySet<string>;
 }
 
@@ -12,6 +14,7 @@ export const NATIONS: readonly Nation[] = [
   {
     name: 'Wind Nomads',
     color: '#e8c873',
+    icon: 'element-icons/air.png',
     placeIds: new Set([
       '18550505111', // Eastern Monastery
       '18550663935', // Southern Monastery
@@ -21,6 +24,7 @@ export const NATIONS: readonly Nation[] = [
   {
     name: 'Aqua Tribes',
     color: '#5fa8d9',
+    icon: 'element-icons/water.png',
     placeIds: new Set([
       '18550612563', // Northern Tundra
       '18550730026', // Southern Tundra
@@ -30,6 +34,7 @@ export const NATIONS: readonly Nation[] = [
   {
     name: 'Rock Kingdom',
     color: '#7fb069',
+    icon: 'element-icons/earth.png',
     placeIds: new Set([
       '5926199404', // Central Rift
       '18550564153', // Harbor Town
@@ -44,6 +49,7 @@ export const NATIONS: readonly Nation[] = [
   {
     name: 'Flame Nation',
     color: '#e0674a',
+    icon: 'element-icons/fire.png',
     placeIds: new Set([
       '91989799959179', // Cinder Island
       '18550542189', // Imperial Mainland

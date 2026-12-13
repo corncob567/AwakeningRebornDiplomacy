@@ -68,6 +68,11 @@
                 "glob": "AR_Icon.png",
                 "input": "src/images",
                 "output": "/"
+              },
+              {
+                "glob": "*.png",
+                "input": "src/images/ElementIcons",
+                "output": "element-icons"
               }
             ]
           },

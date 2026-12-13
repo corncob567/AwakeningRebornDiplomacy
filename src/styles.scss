@@ -41,12 +41,47 @@ html,
 body { margin: 0; }
 
 body {
-  background:
-    radial-gradient(1200px 600px at 50% -200px, #2a2215 0%, transparent 70%),
-    var(--bg);
+  background: var(--bg);
   color: var(--text);
   font-family: $font-body;
   min-height: 100vh;
+}
+
+// ---------------------------------------------------------------------------
+// Page backdrop: fixed behind everything, so it stays put while the page scrolls.
+// ---------------------------------------------------------------------------
+
+// The starry purple sky. It drifts very slowly on its own (transform), and
+// shifts against the cursor for a parallax effect (translate). --parallax-x/y
+// run from -1 to 1 and are set by App as the mouse moves.
+body::before {
+  content: "";
+  position: fixed;
+  inset: -6%;
+  z-index: -2;
+  pointer-events: none;
+  background: #0b0812 url("./images/background.jpg") center / cover no-repeat;
+  translate: calc(var(--parallax-x, 0) * -30px) calc(var(--parallax-y, 0) * -20px);
+  transition: translate .8s cubic-bezier(.2, .7, .2, 1);
+  animation: backdrop-drift 60s ease-in-out infinite alternate;
+}
+
+// A darkening layer over the sky so text and cards stay easy to read,
+// heavier towards the bottom and around the edges.
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, .55) 100%),
+    linear-gradient(180deg, rgba(8, 6, 14, .25) 0%, rgba(8, 6, 14, .55) 100%);
+}
+
+@keyframes backdrop-drift {
+  from { transform: translate(-1.5%, -1%) scale(1); }
+  to   { transform: translate(1.5%, 1%) scale(1.04); }
 }
 
 section { margin-bottom: 40px; }

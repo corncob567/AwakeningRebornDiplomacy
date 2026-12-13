@@ -25,7 +25,12 @@
   } @else {
     @for (nation of sections(); track nation.name) {
       <div class="nation" [style.--accent]="nation.color">
-        <h3>{{ nation.name }}</h3>
+        <h3>
+          @if (nation.icon) {
+            <img class="element" [src]="nation.icon" alt="" width="44" height="44" />
+          }
+          {{ nation.name }}
+        </h3>
         <div class="grid">
           <!-- Tracking by place AND leader gives a changed card a fresh element, so its flash animation always plays. -->
           @for (l of nation.locations; track l.placeId + ':' + l.userId) {

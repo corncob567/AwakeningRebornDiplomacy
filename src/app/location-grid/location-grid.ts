@@ -46,9 +46,10 @@ export class LocationGrid {
   /** The matching locations split by nation, in nation order. Nations with no matches are left out. */
   protected readonly sections = computed(() => {
     const locations = this.visible();
-    const sections = NATIONS.map((n) => ({
+    const sections: { name: string; color: string; icon?: string; locations: LocationLeader[] }[] = NATIONS.map((n) => ({
       name: n.name,
       color: n.color,
+      icon: n.icon,
       locations: locations.filter((l) => n.placeIds.has(String(l.placeId))),
     }));
     sections.push({
