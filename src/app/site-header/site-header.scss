@@ -4,21 +4,72 @@ header {
   text-align: center;
   margin-bottom: 36px;
 
-  // The logo with the "Play on Roblox" button centered beneath it.
-  // Wide screens: pinned to the page's top-left corner (it scrolls away with the page).
-  // Narrow screens: back above the title, centered, so it can't cover it.
+  // The logo with the "Play on Roblox" button, always on screen while scrolling.
+  // Wide screens: fixed in the top-left corner, button centered beneath the logo
+  //   (app.scss moves the page content over when there isn't room beside it).
+  // Narrow screens: a slim bar across the top, logo left and button right.
   .corner {
-    position: absolute;
+    position: fixed;
     top: 16px;
     left: 24px;
+    z-index: 10;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 12px;
 
     @media (max-width: 900px) {
-      position: static;
-      margin-bottom: 20px;
+      top: 0;
+      left: 0;
+      right: 0;
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 8px 16px;
+      background: rgba(14, 13, 11, .88);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+
+      .play {
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+
+      // No room in the top bar; the footer still has these links.
+      .corner-socials { display: none; }
+    }
+  }
+
+  // Round icon-only buttons under the play button (names show on hover).
+  .corner-socials {
+    display: flex;
+    gap: 8px;
+
+    a {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--text);
+      transition: border-color .2s, color .2s;
+
+      &:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+      }
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
     }
   }
 
@@ -33,7 +84,7 @@ header {
     text-decoration: none;
 
     @media (max-width: 900px) {
-      font-size: clamp(32px, 9vw, 48px);
+      font-size: 18px;
     }
 
     > * { grid-area: 1 / 1; }

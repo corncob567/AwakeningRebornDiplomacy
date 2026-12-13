@@ -8,6 +8,13 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
       Play on Roblox
     </a>
+    <nav class="corner-socials" aria-label="Awakening Reborn community links">
+      @for (link of socialLinks; track link.url) {
+        <a [href]="link.url" target="_blank" rel="noopener" [attr.aria-label]="link.label" [title]="link.label">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="link.icon" /></svg>
+        </a>
+      }
+    </nav>
   </div>
   <h1>Location Leaders</h1>
   <p class="tagline">Who rules every location in Awakening Reborn, updated live.</p>

@@ -1,17 +1,73 @@
+// The logo + play button are fixed on screen (see site-header.scss), so the
+// content has to keep clear of them.
 main {
   max-width: 1080px;
   margin: 0 auto;
   padding: 48px 16px 64px;
+
+  // Medium screens: no room beside a centered column, so shift it right of the logo.
+  @media (min-width: 901px) and (max-width: 1600px) {
+    margin-left: 260px;
+    margin-right: auto;
+  }
+
+  // Narrow screens: leave space under the top bar.
+  @media (max-width: 900px) {
+    padding-top: 96px;
+  }
 }
 
 footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
   text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 24px;
 
-  a {
-    color: var(--gold);
-    text-decoration: none;
+  .footer-title {
+    margin-bottom: 12px;
+    font-size: 12px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  // One pill-shaped link per community page.
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      text-decoration: none;
+      transition: border-color .2s, color .2s;
+
+      // Brand icon, drawn in the link's text colour so it turns gold on hover too.
+      svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        fill: currentColor;
+      }
+
+      &:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+      }
+    }
   }
 }

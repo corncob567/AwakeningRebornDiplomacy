@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { LeaderboardService } from '../leaderboard.service';
 import { GAME_URL, timeAgo } from '../roblox';
+import { SOCIAL_LINKS } from '../socials';
 
 @Component({
   selector: 'app-site-header',
@@ -12,6 +13,7 @@ export class SiteHeader {
   private readonly leaderboard = inject(LeaderboardService);
 
   protected readonly gameUrl = GAME_URL;
+  protected readonly socialLinks = SOCIAL_LINKS;
   protected readonly online = this.leaderboard.online;
 
   protected readonly status = computed(() => {

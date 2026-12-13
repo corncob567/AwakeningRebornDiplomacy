@@ -3,6 +3,14 @@
   <app-location-grid />
 
   <footer>
-    <a [href]="gameUrl" target="_blank" rel="noopener">Play Awakening Reborn</a>
+    <div class="footer-title">Join the community</div>
+    <nav class="socials" aria-label="Awakening Reborn community links">
+      @for (link of socialLinks; track link.url) {
+        <a [href]="link.url" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="link.icon" /></svg>
+          {{ link.label }}
+        </a>
+      }
+    </nav>
   </footer>
 </main>

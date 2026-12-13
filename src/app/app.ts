@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { LocationGrid } from './location-grid/location-grid';
-import { GAME_URL } from './roblox';
 import { SiteHeader } from './site-header/site-header';
+import { SOCIAL_LINKS } from './socials';
 
 @Component({
   selector: 'app-root',
@@ -11,5 +11,5 @@ import { SiteHeader } from './site-header/site-header';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-  protected readonly gameUrl = GAME_URL;
+  protected readonly socialLinks = SOCIAL_LINKS;
 }
